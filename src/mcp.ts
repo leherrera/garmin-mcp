@@ -5,6 +5,7 @@ import type { Env, Props } from "./env";
 import { allowedLogin } from "./env";
 import { garminGet, GarminError, type Query } from "./garmin";
 import { chunkRange, daySpan, MAX_CHUNK_DAYS, MAX_RANGE_DAYS, mergeChunks } from "./ranges";
+import { registerMajo } from "./majo";
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD");
 const range = {
@@ -144,7 +145,7 @@ function buildServer(env: Env): McpServer {
 
   tool("get_profile_settings", "Profile settings: units, time zone, height, weight, etc.", {},
     () => ["/userprofile-service/userprofile/settings"]);
-
+registerMajo(server, env);
   return server;
 }
 
