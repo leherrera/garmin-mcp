@@ -1,6 +1,7 @@
 import OAuthProvider from "@cloudflare/workers-oauth-provider";
 import { authHandler } from "./auth";
 import type { Env } from "./env";
+import { handleMajoUpload } from "./majo";
 import { publicOrigin } from "./env";
 import { mcpHandler } from "./mcp";
 
@@ -34,6 +35,6 @@ function getProvider(origin: string): OAuthProvider<Env> {
 
 export default {
   fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    return getProvider(publicOrigin(request, env)).fetch(request, env, ctx);
+    return getProvider(if (new URL(request.url).pathname === "/majo") return handleMajoUpload(request, env); publicOrigin(request, env)).fetch(request, env, ctx);
   },
 } satisfies ExportedHandler<Env>;
