@@ -35,6 +35,7 @@ function getProvider(origin: string): OAuthProvider<Env> {
 
 export default {
   fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    return getProvider(if (new URL(request.url).pathname === "/majo") return handleMajoUpload(request, env); publicOrigin(request, env)).fetch(request, env, ctx);
+    if (new URL(request.url).pathname === "/majo") return handleMajoUpload(request, env);
+    return getProvider(publicOrigin(request, env)).fetch(request, env, ctx);
   },
 } satisfies ExportedHandler<Env>;
